@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ecojib — Biodegradable & Natural Agro Products</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green-deep:   #1b3a2d;
+  --green-mid:    #2e6b47;
+  --green-fresh:  #4a9e6b;
+  --green-light:  #8fcfa0;
+  --green-pale:   #d4ead9;
+  --soil-dark:    #4a3220;
+  --soil-mid:     #7a5c3a;
+  --soil-light:   #b89060;
+  --soil-pale:    #e8d5b0;
+  --cream:        #f6f1e7;
+  --parchment:    #ede4cc;
+  --white:        #ffffff;
+  --text-dark:    #1b2e1e;
+  --text-muted:   #5e6e58;
+  --accent:       #c8a84b;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Lato',sans-serif;background:var(--cream);color:var(--text-dark);overflow-x:hidden;}
+
+/* ─── EDIT MODE ─── */
+.edit-bar{
+  position:fixed;top:0;left:0;right:0;z-index:9999;
+  background:var(--soil-dark);color:var(--cream);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0.5rem 2rem;font-size:0.82rem;
+  transform:translateY(-100%);transition:transform 0.3s;
+}
+.edit-bar.visible{transform:translateY(0);}
+.edit-bar-left{display:flex;align-items:center;gap:0.8rem;}
+.edit-dot{width:10px;height:10px;border-radius:50%;background:var(--accent);animation:pulse 1.5s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.4;}}
+.edit-bar button{
+  background:var(--green-fresh);color:white;border:none;
+  padding:0.35rem 1rem;border-radius:20px;cursor:pointer;font-size:0.78rem;font-weight:700;
+  font-family:'Lato',sans-serif;margin-left:0.5rem;transition:background 0.2s;
+}
+.edit-bar button.off{background:var(--soil-mid);}
+.edit-bar button:hover{opacity:0.85;}
+body.edit-mode [contenteditable]{
+  outline:2px dashed var(--accent);
+  outline-offset:2px;
+  background:rgba(200,168,75,0.07);
+  border-radius:4px;
+  min-width:20px;display:inline-block;
+}
+body.edit-mode [contenteditable]:focus{
+  outline:2px solid var(--accent);
+  background:rgba(200,168,75,0.14);
+}
+
+/* ─── NAV ─── */
+nav{
+  position:fixed;top:0;width:100%;z-index:1000;
+  background:rgba(27,58,45,0.97);backdrop-filter:blur(14px);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1rem 4%;transition:padding 0.3s;
+  border-bottom:1px solid rgba(74,158,107,0.18);
+}
+nav.scrolled{padding:0.65rem 4%;}
+.logo-wrap{display:flex;align-items:center;gap:0.7rem;text-decoration:none;}
+.logo-icon{
+  width:36px;height:36px;
+  background:linear-gradient(135deg,var(--green-fresh),var(--green-mid));
+  border-radius:50% 50% 50% 8%;
+  display:flex;align-items:center;justify-content:center;font-size:1rem;
+}
+.logo-name{
+  font-family:'Playfair Display',serif;
+  font-size:1.5rem;font-weight:900;color:#fff;letter-spacing:-0.02em;
+}
+.logo-name span{color:var(--green-light);}
+.nav-links{display:flex;align-items:center;gap:0.2rem;}
+.nav-links a{
+  text-decoration:none;color:rgba(255,255,255,0.78);
+  padding:0.5rem 0.9rem;border-radius:8px;
+  font-size:0.88rem;font-weight:400;letter-spacing:0.02em;
+  transition:color 0.2s,background 0.2s;
+}
+.nav-links a:hover,.nav-links a.active{color:#fff;background:rgba(74,158,107,0.2);}
+.nav-cta{
+  background:var(--green-fresh)!important;color:white!important;
+  padding:0.5rem 1.3rem!important;border-radius:25px!important;font-weight:700!important;
+  box-shadow:0 4px 15px rgba(74,158,107,0.35);
+}
+.nav-cta:hover{background:var(--green-mid)!important;}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:5px;}
+.hamburger span{display:block;width:24px;height:2px;background:white;border-radius:2px;transition:0.3s;}
+
+/* ─── PAGES ─── */
+.page{display:none;padding-top:60px;}
+.page.active{display:block;}
+
+/* ─── HERO ─── */
+.hero{
+  min-height:100vh;
+  background:linear-gradient(160deg,var(--green-deep) 0%,#0e2118 55%,var(--soil-dark) 100%);
+  position:relative;overflow:hidden;
+  display:flex;align-items:center;padding:5rem 4% 3rem;
+}
+.hero-grain{
+  position:absolute;inset:0;pointer-events:none;opacity:0.04;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.hero-orbs{position:absolute;inset:0;pointer-events:none;}
+.hero-orbs span{position:absolute;border-radius:50%;}
+.hero-orbs span:nth-child(1){width:600px;height:600px;top:-200px;right:-100px;background:radial-gradient(circle,rgba(74,158,107,0.13),transparent 65%);}
+.hero-orbs span:nth-child(2){width:350px;height:350px;bottom:-80px;left:5%;background:radial-gradient(circle,rgba(122,92,58,0.15),transparent 65%);}
+.hero-orbs span:nth-child(3){width:200px;height:200px;top:40%;right:28%;background:radial-gradient(circle,rgba(200,168,75,0.08),transparent 65%);}
+.hero-content{max-width:660px;z-index:2;animation:fadeUp 0.9s ease both;}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  background:rgba(200,168,75,0.15);border:1px solid rgba(200,168,75,0.4);
+  color:var(--accent);padding:0.35rem 1rem;border-radius:25px;
+  font-size:0.76rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:1.8rem;
+}
+.hero h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2.6rem,5.5vw,5rem);font-weight:900;
+  color:#fff;line-height:1.08;letter-spacing:-0.02em;margin-bottom:1.4rem;
+}
+.hero h1 em{font-style:italic;color:var(--green-light);}
+.hero-sub{font-size:1.1rem;color:rgba(255,255,255,0.68);line-height:1.75;margin-bottom:2.5rem;max-width:520px;}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;}
+.btn-primary{
+  background:var(--green-fresh);color:#fff;padding:0.85rem 2rem;
+  border-radius:40px;font-weight:700;font-size:0.92rem;text-decoration:none;
+  box-shadow:0 8px 25px rgba(74,158,107,0.38);transition:transform 0.2s,box-shadow 0.2s;display:inline-block;
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 35px rgba(74,158,107,0.48);}
+.btn-soil{
+  background:var(--soil-mid);color:#fff;padding:0.85rem 2rem;
+  border-radius:40px;font-weight:700;font-size:0.92rem;text-decoration:none;
+  box-shadow:0 8px 25px rgba(122,92,58,0.3);transition:transform 0.2s;display:inline-block;
+}
+.btn-soil:hover{transform:translateY(-2px);}
+.btn-outline-w{
+  border:2px solid rgba(255,255,255,0.3);color:#fff;padding:0.85rem 2rem;
+  border-radius:40px;font-weight:600;font-size:0.92rem;text-decoration:none;display:inline-block;
+  transition:border-color 0.2s,background 0.2s;
+}
+.btn-outline-w:hover{border-color:var(--green-fresh);background:rgba(74,158,107,0.12);}
+.hero-kpi{
+  position:absolute;bottom:2.5rem;right:4%;
+  display:flex;gap:2.5rem;z-index:2;animation:fadeUp 0.9s 0.25s ease both;
+}
+.kpi-item{text-align:center;}
+.kpi-num{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:900;color:var(--green-light);line-height:1;}
+.kpi-label{font-size:0.72rem;color:rgba(255,255,255,0.5);letter-spacing:0.07em;text-transform:uppercase;margin-top:0.25rem;}
+
+/* ─── SECTION COMMONS ─── */
+section{padding:5.5rem 4%;}
+.section-tag{
+  display:inline-block;background:rgba(74,158,107,0.1);color:var(--green-mid);
+  padding:0.28rem 0.9rem;border-radius:20px;font-size:0.74rem;font-weight:700;
+  letter-spacing:0.12em;text-transform:uppercase;margin-bottom:0.9rem;
+  border-left:3px solid var(--green-fresh);
+}
+.section-tag.soil{background:rgba(122,92,58,0.12);color:var(--soil-mid);border-left-color:var(--soil-mid);}
+.section-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.7rem,3vw,2.8rem);font-weight:800;
+  color:var(--green-deep);line-height:1.2;margin-bottom:0.9rem;
+}
+.section-sub{font-size:1rem;color:var(--text-muted);line-height:1.75;max-width:560px;}
+.center-head{text-align:center;}
+.center-head .section-sub{margin:0 auto 3rem;}
+
+/* ─── PAGE: HOME — ABOUT STRIP ─── */
+.home-about{background:var(--white);}
+.ha-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;max-width:1100px;margin:0 auto;}
+.ha-art{position:relative;height:420px;}
+.ha-box1{
+  position:absolute;top:0;left:0;width:75%;height:320px;
+  background:linear-gradient(135deg,var(--green-mid),var(--green-deep));
+  border-radius:18px 18px 50px 18px;
+  display:flex;align-items:center;justify-content:center;font-size:4rem;
+  box-shadow:0 18px 50px rgba(27,58,45,0.22);
+}
+.ha-box2{
+  position:absolute;bottom:0;right:0;width:52%;height:190px;
+  background:linear-gradient(135deg,var(--soil-light),var(--soil-mid));
+  border-radius:18px 50px 18px 18px;
+  display:flex;align-items:center;justify-content:center;font-size:2.5rem;
+  box-shadow:0 12px 35px rgba(122,92,58,0.28);
+}
+.feature-list{display:flex;flex-direction:column;gap:1rem;margin-top:1.6rem;}
+.feature-item{
+  display:flex;align-items:flex-start;gap:0.9rem;
+  background:var(--cream);padding:1rem 1.3rem;border-radius:12px;
+  border-left:4px solid var(--green-fresh);
+}
+.feature-item.soil-border{border-left-color:var(--soil-mid);}
+.fi-icon{font-size:1.4rem;flex-shrink:0;margin-top:0.1rem;}
+.fi-body strong{display:block;color:var(--green-deep);font-weight:700;margin-bottom:0.2rem;font-size:0.92rem;}
+.fi-body p{font-size:0.84rem;color:var(--text-muted);line-height:1.55;}
+
+/* ─── PAGE: HOME — QUICK PRODUCTS ─── */
+.home-products{background:var(--cream);}
+.prod-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1.4rem;max-width:1100px;margin:0 auto;
+}
+.prod-card{
+  background:var(--white);border-radius:18px;padding:1.8rem;
+  border:1px solid var(--green-pale);
+  transition:transform 0.3s,box-shadow 0.3s,border-color 0.3s;
+  position:relative;overflow:hidden;cursor:pointer;
+}
+.prod-card::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(74,158,107,0.04),transparent);
+  opacity:0;transition:opacity 0.3s;
+}
+.prod-card:hover{transform:translateY(-5px);box-shadow:0 16px 45px rgba(27,58,45,0.1);border-color:var(--green-fresh);}
+.prod-card:hover::after{opacity:1;}
+.prod-icon{font-size:2.2rem;margin-bottom:1rem;}
+.prod-card h3{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;color:var(--green-deep);margin-bottom:0.5rem;}
+.prod-card p{font-size:0.86rem;color:var(--text-muted);line-height:1.6;}
+.prod-tag{
+  display:inline-block;margin-top:0.9rem;
+  background:rgba(74,158,107,0.1);color:var(--green-mid);
+  padding:0.25rem 0.7rem;border-radius:15px;font-size:0.72rem;font-weight:700;
+}
+.prod-tag.soil{background:rgba(122,92,58,0.1);color:var(--soil-mid);}
+
+/* ─── HOME BLOG STRIP ─── */
+.home-news{background:var(--white);}
+.news-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem;max-width:1000px;margin:0 auto;}
+.news-card{
+  background:var(--cream);border-radius:18px;padding:2rem;
+  border:1px solid var(--parchment);
+  transition:transform 0.3s,box-shadow 0.3s;cursor:pointer;
+}
+.news-card:hover{transform:translateY(-4px);box-shadow:0 12px 35px rgba(27,58,45,0.08);}
+.news-cat{
+  display:inline-block;background:var(--green-fresh);color:#fff;
+  padding:0.22rem 0.8rem;border-radius:15px;font-size:0.7rem;font-weight:700;
+  letter-spacing:0.06em;text-transform:uppercase;margin-bottom:0.9rem;
+}
+.news-cat.soil-cat{background:var(--soil-mid);}
+.news-card h3{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;color:var(--green-deep);margin-bottom:0.6rem;line-height:1.35;}
+.news-card p{font-size:0.87rem;color:var(--text-muted);line-height:1.7;}
+.news-meta{display:flex;gap:1rem;margin-top:1.2rem;font-size:0.76rem;color:var(--text-muted);}
+.news-meta span{display:flex;align-items:center;gap:0.3rem;}
+
+/* ─── PAGE: COMPANY ─── */
+.company-hero{
+  background:linear-gradient(135deg,var(--soil-dark) 0%,var(--green-deep) 100%);
+  padding:5rem 4% 4rem;text-align:center;
+}
+.company-hero h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3.5rem);font-weight:900;color:#fff;margin-bottom:1rem;}
+.company-hero p{color:rgba(255,255,255,0.7);font-size:1.05rem;line-height:1.75;max-width:600px;margin:0 auto;}
+.company-story{background:var(--cream);}
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;max-width:1100px;margin:0 auto;}
+.story-text h2{font-family:'Playfair Display',serif;font-size:2rem;font-weight:800;color:var(--green-deep);margin-bottom:1rem;}
+.story-text p{color:var(--text-muted);line-height:1.8;margin-bottom:1rem;font-size:0.97rem;}
+.values-box{
+  background:var(--white);border-radius:18px;padding:2rem;
+  border-top:4px solid var(--soil-mid);
+  box-shadow:0 4px 20px rgba(0,0,0,0.05);
+}
+.values-box h3{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;color:var(--soil-dark);margin-bottom:1.2rem;}
+.value-item{display:flex;align-items:flex-start;gap:0.8rem;margin-bottom:1rem;}
+.v-dot{width:8px;height:8px;border-radius:50%;background:var(--green-fresh);flex-shrink:0;margin-top:6px;}
+.value-item p{font-size:0.88rem;color:var(--text-muted);line-height:1.6;}
+.value-item strong{color:var(--green-deep);}
+.team-section{background:var(--white);}
+.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;max-width:1000px;margin:0 auto;}
+.team-card{
+  background:var(--cream);border-radius:18px;padding:2rem;text-align:center;
+  border:1px solid var(--parchment);transition:transform 0.25s;
+}
+.team-card:hover{transform:translateY(-4px);}
+.team-avatar{
+  width:80px;height:80px;border-radius:50%;margin:0 auto 1rem;
+  display:flex;align-items:center;justify-content:center;font-size:2rem;
+}
+.av1{background:linear-gradient(135deg,var(--green-mid),var(--green-deep));}
+.av2{background:linear-gradient(135deg,var(--soil-mid),var(--soil-dark));}
+.av3{background:linear-gradient(135deg,var(--green-fresh),var(--green-mid));}
+.team-card h4{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:var(--green-deep);margin-bottom:0.25rem;}
+.team-card .role{font-size:0.78rem;color:var(--green-fresh);font-weight:700;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:0.6rem;}
+.team-card p{font-size:0.83rem;color:var(--text-muted);line-height:1.55;}
+.certs-section{background:var(--cream);}
+.cert-row{display:flex;justify-content:center;flex-wrap:wrap;gap:1.2rem;max-width:900px;margin:0 auto;}
+.cert-pill{
+  background:var(--white);border:2px solid var(--green-pale);
+  border-radius:12px;padding:1rem 1.6rem;
+  display:flex;align-items:center;gap:0.7rem;
+  box-shadow:0 3px 12px rgba(0,0,0,0.04);
+  transition:border-color 0.2s,transform 0.2s;
+}
+.cert-pill:hover{border-color:var(--green-fresh);transform:translateY(-2px);}
+.cert-pill span{font-size:1.6rem;}
+.cert-pill strong{display:block;font-size:0.85rem;color:var(--green-deep);}
+.cert-pill small{font-size:0.72rem;color:var(--text-muted);}
+
+/* ─── PAGE: PRODUCTS ─── */
+.products-hero{
+  background:linear-gradient(135deg,var(--green-deep) 0%,var(--soil-dark) 100%);
+  padding:5rem 4% 4rem;text-align:center;
+}
+.products-hero h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3.5rem);font-weight:900;color:#fff;margin-bottom:1rem;}
+.products-hero p{color:rgba(255,255,255,0.7);font-size:1.05rem;max-width:600px;margin:0 auto;}
+.prod-filter{background:var(--white);padding:1.5rem 4%;display:flex;gap:0.7rem;flex-wrap:wrap;border-bottom:1px solid var(--green-pale);}
+.filter-btn{
+  background:none;border:1.5px solid var(--green-pale);
+  color:var(--text-muted);padding:0.45rem 1.1rem;
+  border-radius:25px;font-size:0.82rem;font-weight:600;cursor:pointer;
+  font-family:'Lato',sans-serif;transition:all 0.2s;
+}
+.filter-btn.active,.filter-btn:hover{background:var(--green-fresh);border-color:var(--green-fresh);color:#fff;}
+.products-full{background:var(--cream);}
+.pf-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;max-width:1100px;margin:0 auto;}
+.pf-card{
+  background:var(--white);border-radius:18px;overflow:hidden;
+  border:1px solid var(--green-pale);transition:transform 0.3s,box-shadow 0.3s;
+}
+.pf-card:hover{transform:translateY(-5px);box-shadow:0 16px 45px rgba(27,58,45,0.1);}
+.pf-img{
+  height:170px;display:flex;align-items:center;justify-content:center;font-size:3.5rem;
+}
+.pf-img.green-bg{background:linear-gradient(135deg,var(--green-mid),var(--green-deep));}
+.pf-img.soil-bg{background:linear-gradient(135deg,var(--soil-mid),var(--soil-dark));}
+.pf-img.mixed-bg{background:linear-gradient(135deg,var(--green-fresh),var(--soil-light));}
+.pf-body{padding:1.5rem;}
+.pf-body h3{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--green-deep);margin-bottom:0.4rem;}
+.pf-body p{font-size:0.84rem;color:var(--text-muted);line-height:1.6;margin-bottom:1rem;}
+.pf-price{font-size:1.1rem;font-weight:700;color:var(--green-mid);margin-bottom:0.8rem;}
+.pf-price span{font-size:0.78rem;color:var(--text-muted);font-weight:400;}
+.btn-buy{
+  display:block;width:100%;background:var(--green-fresh);color:#fff;
+  border:none;padding:0.7rem;border-radius:10px;font-weight:700;font-size:0.88rem;
+  cursor:pointer;font-family:'Lato',sans-serif;transition:background 0.2s;
+}
+.btn-buy:hover{background:var(--green-mid);}
+.btn-enquire{
+  display:block;width:100%;background:var(--soil-pale);color:var(--soil-dark);
+  border:none;padding:0.7rem;border-radius:10px;font-weight:700;font-size:0.88rem;
+  cursor:pointer;font-family:'Lato',sans-serif;transition:background 0.2s;margin-top:0.5rem;
+}
+.btn-enquire:hover{background:var(--soil-light);color:#fff;}
+
+/* ─── PAGE: BLOG/NEWS ─── */
+.blog-hero{
+  background:linear-gradient(135deg,var(--soil-dark) 0%,#2a1a0e 50%,var(--green-deep) 100%);
+  padding:5rem 4% 4rem;text-align:center;
+}
+.blog-hero h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3.5rem);font-weight:900;color:#fff;margin-bottom:1rem;}
+.blog-hero p{color:rgba(255,255,255,0.7);font-size:1.05rem;max-width:600px;margin:0 auto;}
+.blog-section{background:var(--cream);}
+.blog-grid{display:grid;grid-template-columns:2fr 1fr;gap:2.5rem;max-width:1100px;margin:0 auto;align-items:start;}
+.blog-main{display:flex;flex-direction:column;gap:2rem;}
+.blog-card{
+  background:var(--white);border-radius:18px;overflow:hidden;
+  border:1px solid var(--green-pale);transition:box-shadow 0.3s;
+}
+.blog-card:hover{box-shadow:0 12px 40px rgba(27,58,45,0.09);}
+.blog-banner{
+  height:200px;display:flex;align-items:center;justify-content:center;
+  font-size:4rem;position:relative;
+}
+.blog-banner.green-banner{background:linear-gradient(135deg,var(--green-mid),var(--green-deep));}
+.blog-banner.soil-banner{background:linear-gradient(135deg,var(--soil-mid),var(--soil-dark));}
+.blog-content{padding:1.8rem;}
+.blog-content .news-cat{margin-bottom:0.8rem;}
+.blog-content h2{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:800;color:var(--green-deep);margin-bottom:0.7rem;line-height:1.3;}
+.blog-content .lead{font-size:0.97rem;color:var(--text-muted);line-height:1.78;margin-bottom:1rem;}
+.blog-content .body-text{font-size:0.9rem;color:var(--text-muted);line-height:1.8;margin-bottom:1rem;}
+.blog-content .source-note{font-size:0.78rem;color:var(--green-fresh);font-style:italic;}
+.blog-meta{display:flex;gap:1.2rem;padding:1rem 1.8rem;border-top:1px solid var(--green-pale);font-size:0.76rem;color:var(--text-muted);}
+.sidebar{display:flex;flex-direction:column;gap:1.5rem;}
+.sidebar-card{background:var(--white);border-radius:14px;padding:1.5rem;border:1px solid var(--parchment);}
+.sidebar-card h4{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--green-deep);margin-bottom:1rem;padding-bottom:0.6rem;border-bottom:2px solid var(--green-pale);}
+.sb-item{display:flex;gap:0.8rem;margin-bottom:0.9rem;cursor:pointer;}
+.sb-item-dot{width:6px;height:6px;border-radius:50%;background:var(--green-fresh);flex-shrink:0;margin-top:6px;}
+.sb-item p{font-size:0.82rem;color:var(--text-muted);line-height:1.5;}
+.sb-item p:hover{color:var(--green-mid);}
+.sb-tag{
+  display:inline-block;background:var(--green-pale);color:var(--green-mid);
+  padding:0.3rem 0.7rem;border-radius:15px;font-size:0.75rem;font-weight:600;
+  margin:0.3rem 0.2rem 0 0;cursor:pointer;transition:background 0.2s;
+}
+.sb-tag:hover{background:var(--green-fresh);color:#fff;}
+.sb-tag.soil-tag{background:var(--soil-pale);color:var(--soil-mid);}
+.sb-tag.soil-tag:hover{background:var(--soil-mid);color:#fff;}
+
+/* ─── PAGE: CONTACT ─── */
+.contact-hero{
+  background:linear-gradient(135deg,var(--green-deep),var(--soil-dark));
+  padding:5rem 4% 4rem;text-align:center;
+}
+.contact-hero h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3.5rem);font-weight:900;color:#fff;margin-bottom:1rem;}
+.contact-hero p{color:rgba(255,255,255,0.7);font-size:1.05rem;max-width:600px;margin:0 auto;}
+.contact-section{background:var(--cream);}
+.contact-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:4rem;max-width:1100px;margin:0 auto;align-items:start;}
+.contact-info-block h3{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--green-deep);margin-bottom:0.7rem;}
+.contact-info-block p{color:var(--text-muted);line-height:1.75;margin-bottom:2rem;font-size:0.95rem;}
+.c-items{display:flex;flex-direction:column;gap:1.1rem;}
+.c-item{
+  display:flex;align-items:flex-start;gap:1rem;
+  background:var(--white);padding:1.1rem 1.3rem;border-radius:14px;
+  box-shadow:0 2px 12px rgba(0,0,0,0.04);
+}
+.c-icon{
+  width:42px;height:42px;flex-shrink:0;
+  border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;
+}
+.c-icon.green{background:rgba(74,158,107,0.12);}
+.c-icon.soil{background:rgba(122,92,58,0.12);}
+.c-item strong{display:block;color:var(--green-deep);font-weight:700;font-size:0.88rem;margin-bottom:0.2rem;}
+.c-item span{font-size:0.86rem;color:var(--text-muted);}
+.contact-form-box{
+  background:var(--white);border-radius:20px;padding:2.5rem;
+  box-shadow:0 8px 35px rgba(27,58,45,0.08);
+  border-top:4px solid var(--green-fresh);
+}
+.contact-form-box h3{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:var(--green-deep);margin-bottom:1.8rem;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;}
+.form-grp{display:flex;flex-direction:column;gap:0.35rem;margin-bottom:1rem;}
+.form-grp label{font-size:0.78rem;color:var(--text-muted);font-weight:700;letter-spacing:0.05em;text-transform:uppercase;}
+.form-grp input,.form-grp textarea,.form-grp select{
+  background:var(--cream);border:1.5px solid var(--green-pale);
+  border-radius:10px;padding:0.75rem 1rem;
+  color:var(--text-dark);font-family:'Lato',sans-serif;font-size:0.92rem;
+  outline:none;transition:border-color 0.2s;width:100%;
+}
+.form-grp input:focus,.form-grp textarea:focus,.form-grp select:focus{border-color:var(--green-fresh);}
+.form-grp textarea{min-height:110px;resize:vertical;}
+.btn-send{
+  width:100%;background:linear-gradient(135deg,var(--green-fresh),var(--green-mid));
+  color:#fff;border:none;padding:1rem;border-radius:12px;
+  font-weight:700;font-size:0.97rem;cursor:pointer;
+  font-family:'Lato',sans-serif;transition:opacity 0.2s,transform 0.2s;
+  box-shadow:0 6px 20px rgba(74,158,107,0.3);
+}
+.btn-send:hover{opacity:0.9;transform:translateY(-1px);}
+.map-section{background:var(--white);}
+.map-placeholder{
+  max-width:1100px;margin:0 auto;
+  background:var(--green-pale);border-radius:18px;height:320px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.8rem;
+  border:1px solid var(--green-light);
+}
+.map-placeholder span{font-size:3rem;}
+.map-placeholder p{color:var(--text-muted);font-size:0.95rem;}
+
+/* ─── FOOTER ─── */
+footer{background:var(--green-deep);padding:4rem 4% 2rem;border-top:1px solid rgba(74,158,107,0.2);}
+.footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem;}
+.footer-brand p{color:rgba(255,255,255,0.5);font-size:0.86rem;line-height:1.7;margin:0.9rem 0 1.2rem;}
+.footer-socials{display:flex;gap:0.6rem;}
+.fs-btn{
+  width:34px;height:34px;background:rgba(74,158,107,0.15);
+  border-radius:8px;display:flex;align-items:center;justify-content:center;
+  color:var(--green-light);font-size:0.82rem;text-decoration:none;
+  border:1px solid rgba(74,158,107,0.2);transition:background 0.2s;
+}
+.fs-btn:hover{background:rgba(74,158,107,0.3);}
+.footer-col h5{color:#fff;font-size:0.82rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:1.1rem;}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:0.55rem;}
+.footer-col ul a{text-decoration:none;color:rgba(255,255,255,0.48);font-size:0.86rem;transition:color 0.2s;}
+.footer-col ul a:hover{color:var(--green-light);}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,0.08);padding-top:1.4rem;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.8rem;
+}
+.footer-bottom p{color:rgba(255,255,255,0.35);font-size:0.8rem;}
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:translateY(0);}}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity 0.65s ease,transform 0.65s ease;}
+.reveal.shown{opacity:1;transform:translateY(0);}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:960px){
+  .ha-grid,.story-grid,.contact-grid,.blog-grid{grid-template-columns:1fr;gap:2.5rem;}
+  .prod-grid,.pf-grid,.team-grid{grid-template-columns:1fr 1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:2rem;}
+  .news-grid{grid-template-columns:1fr;}
+  .hero-kpi{position:static;margin-top:2.5rem;justify-content:flex-start;}
+  .hero{flex-direction:column;justify-content:center;padding-top:6rem;}
+  .hamburger{display:flex;}
+  .nav-links{
+    display:none;flex-direction:column;
+    position:absolute;top:100%;left:0;right:0;
+    background:var(--green-deep);padding:1rem 4%;gap:0.2rem;
+  }
+  .nav-links.open{display:flex;}
+  .nav-links a{padding:0.7rem 0.9rem;}
+  .form-row{grid-template-columns:1fr;}
+}
+@media(max-width:600px){
+  .prod-grid,.pf-grid,.team-grid{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr;}
+}
+
+/* ─── NOTIFICATION ─── */
+.notif{
+  position:fixed;bottom:1.5rem;right:1.5rem;z-index:9998;
+  background:var(--green-deep);color:#fff;
+  padding:0.8rem 1.4rem;border-radius:12px;font-size:0.86rem;
+  box-shadow:0 8px 25px rgba(0,0,0,0.2);
+  transform:translateY(80px);opacity:0;transition:all 0.35s;
+  border-left:4px solid var(--green-fresh);
+}
+.notif.show{transform:translateY(0);opacity:1;}
+</style>
+</head>
+<body>
+
+<!-- EDIT BAR -->
+<div class="edit-bar" id="editBar">
+  <div class="edit-bar-left">
+    <div class="edit-dot"></div>
+    <span><strong>Edit Mode ON</strong> — Click any text to edit it directly</span>
+  </div>
+  <div>
+    <button onclick="saveEdits()">💾 Save Changes</button>
+    <button class="off" onclick="toggleEdit()">✕ Exit Edit</button>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a class="logo-wrap" href="#" onclick="showPage('home')">
+    <div class="logo-icon">🌿</div>
+    <span class="logo-name" contenteditable="false">Ecojib<span>.</span></span>
+  </a>
+  <div class="nav-links" id="navLinks">
+    <a href="#" onclick="showPage('home')" class="active" data-page="home">Home</a>
+    <a href="#" onclick="showPage('company')" data-page="company">Company</a>
+    <a href="#" onclick="showPage('products')" data-page="products">Products</a>
+    <a href="#" onclick="showPage('blog')" data-page="blog">Blog & News</a>
+    <a href="#" onclick="showPage('contact')" class="nav-cta" data-page="contact">Contact Us</a>
+    <a href="#" onclick="toggleEdit()" id="editToggleBtn" style="color:var(--accent)!important;font-size:0.8rem;">✏️ Edit Site</a>
+  </div>
+  <div class="hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ═══════════════ PAGE: HOME ═══════════════ -->
+<div class="page active" id="page-home">
+  <section class="hero">
+    <div class="hero-grain"></div>
+    <div class="hero-orbs"><span></span><span></span><span></span></div>
+    <div class="hero-content">
+      <div class="hero-badge">🌿 <span contenteditable="false">Certified Sustainable · Bangladesh</span></div>
+      <h1><span contenteditable="false">Nature's <em>Future,</em><br>Without Compromise.</span></h1>
+      <p class="hero-sub" contenteditable="false">Ecojib pioneers biodegradable plastic alternatives and premium natural agro products — because a greener planet starts with smarter choices today.</p>
+      <div class="hero-btns">
+        <a href="#" class="btn-primary" onclick="showPage('products')">Explore Products</a>
+        <a href="#" class="btn-outline-w" onclick="showPage('contact')">Partner With Us</a>
+      </div>
+      <div class="hero-kpi">
+        <div class="kpi-item"><div class="kpi-num" contenteditable="false">100%</div><div class="kpi-label">Compostable</div></div>
+        <div class="kpi-item"><div class="kpi-num" contenteditable="false">180</div><div class="kpi-label">Days Breakdown</div></div>
+        <div class="kpi-item"><div class="kpi-num" contenteditable="false">60%</div><div class="kpi-label">Less CO₂</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="home-about">
+    <div class="ha-grid">
+      <div class="ha-art reveal">
+        <div class="ha-box1">🌾</div>
+        <div class="ha-box2">♻️</div>
+      </div>
+      <div class="reveal">
+        <div class="section-tag">Who We Are</div>
+        <h2 class="section-title" contenteditable="false">Rooted in Nature,<br>Built for Tomorrow</h2>
+        <p class="section-sub" contenteditable="false">Ecojib is a Bangladesh-based company at the forefront of sustainable materials. We manufacture biodegradable plastic products and cultivate premium natural agro goods — committed to replacing conventional plastics with earth-friendly alternatives.</p>
+        <div class="feature-list">
+          <div class="feature-item">
+            <div class="fi-icon">🌱</div>
+            <div class="fi-body">
+              <strong contenteditable="false">Plant-Based Plastics</strong>
+              <p contenteditable="false">Our bioplastics are derived from renewable plant starches — fully compostable within 180 days, leaving zero toxic residue.</p>
+            </div>
+          </div>
+          <div class="feature-item soil-border">
+            <div class="fi-icon">🌿</div>
+            <div class="fi-body">
+              <strong contenteditable="false">Natural Agro Products</strong>
+              <p contenteditable="false">Organic farming and agro-processing of premium natural products — herbs, fibers, and food ingredients grown sustainably.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="fi-icon">🤝</div>
+            <div class="fi-body">
+              <strong contenteditable="false">Local Partnerships</strong>
+              <p contenteditable="false">Working with Bangladeshi farmers and communities to create shared value and green livelihoods.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="home-products">
+    <div class="center-head reveal">
+      <div class="section-tag">What We Make</div>
+      <h2 class="section-title" contenteditable="false">Our Core Products</h2>
+      <p class="section-sub" contenteditable="false">From biodegradable packaging to natural agro commodities — every product is designed with ecological integrity at its core.</p>
+    </div>
+    <div class="prod-grid reveal">
+      <div class="prod-card" onclick="showPage('products')">
+        <div class="prod-icon">🛍️</div>
+        <h3 contenteditable="false">Biodegradable Bags</h3>
+        <p contenteditable="false">Compostable carrier bags and flexible pouches made from PLA and starch blends.</p>
+        <span class="prod-tag">EN 13432 Certified</span>
+      </div>
+      <div class="prod-card" onclick="showPage('products')">
+        <div class="prod-icon">🥣</div>
+        <h3 contenteditable="false">Eco Tableware</h3>
+        <p contenteditable="false">Plates, cups, and cutlery crafted from sugarcane bagasse and bamboo fiber.</p>
+        <span class="prod-tag soil">Zero Waste</span>
+      </div>
+      <div class="prod-card" onclick="showPage('products')">
+        <div class="prod-icon">🌿</div>
+        <h3 contenteditable="false">Organic Herbs</h3>
+        <p contenteditable="false">Turmeric, ginger, coriander, and more — grown without chemicals on certified organic farms.</p>
+        <span class="prod-tag">Organic Certified</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="home-news">
+    <div class="center-head reveal">
+      <div class="section-tag soil">Latest News</div>
+      <h2 class="section-title" contenteditable="false">From Our Blog</h2>
+      <p class="section-sub" contenteditable="false">Research, insights, and updates from the world of biodegradable materials.</p>
+    </div>
+    <div class="news-grid reveal">
+      <div class="news-card" onclick="showPage('blog')">
+        <span class="news-cat">Research</span>
+        <h3 contenteditable="false">New PHA Bioplastics Break Down in Ocean in Under 30 Days</h3>
+        <p contenteditable="false">Scientists at Woods Hole Oceanographic Institution have developed a new class of polyhydroxyalkanoate (PHA) bioplastic that fully biodegrades in open ocean conditions within 30 days — a major leap toward tackling marine plastic pollution.</p>
+        <div class="news-meta"><span>📅 April 2025</span><span>🔬 Research</span></div>
+      </div>
+      <div class="news-card" onclick="showPage('blog')">
+        <span class="news-cat soil-cat">Industry</span>
+        <h3 contenteditable="false">Bangladesh Bans Single-Use Plastics in All Major Cities</h3>
+        <p contenteditable="false">The Bangladesh government has extended its single-use plastic ban to all divisional cities, creating massive market opportunity for biodegradable alternatives and boosting demand for eco-packaging manufacturers nationwide.</p>
+        <div class="news-meta"><span>📅 March 2025</span><span>🌏 Policy</span></div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:2.5rem;">
+      <a href="#" class="btn-soil" onclick="showPage('blog')">Read All Articles →</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo-wrap" style="margin-bottom:0.5rem;">
+          <div class="logo-icon">🌿</div>
+          <span class="logo-name" contenteditable="false">Ecojib<span>.</span></span>
+        </div>
+        <p contenteditable="false">Pioneering biodegradable plastics and natural agro products from Bangladesh to the world.</p>
+        <div class="footer-socials">
+          <a class="fs-btn" href="#">in</a>
+          <a class="fs-btn" href="#">f</a>
+          <a class="fs-btn" href="#">tw</a>
+        </div>
+      </div>
+      <div class="footer-col"><h5>Company</h5><ul>
+        <li><a href="#" onclick="showPage('company')">About Us</a></li>
+        <li><a href="#" onclick="showPage('company')">Our Team</a></li>
+        <li><a href="#" onclick="showPage('company')">Certifications</a></li>
+      </ul></div>
+      <div class="footer-col"><h5>Products</h5><ul>
+        <li><a href="#" onclick="showPage('products')">Biodegradable Bags</a></li>
+        <li><a href="#" onclick="showPage('products')">Eco Tableware</a></li>
+        <li><a href="#" onclick="showPage('products')">Organic Herbs</a></li>
+        <li><a href="#" onclick="showPage('products')">Natural Fibers</a></li>
+      </ul></div>
+      <div class="footer-col"><h5>Support</h5><ul>
+        <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+        <li><a href="#" onclick="showPage('blog')">Blog & News</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">
+      <p contenteditable="false">© 2026 Ecojib Limited. All rights reserved. Registered in Bangladesh.</p>
+      <p>Designed for a greener planet 🌍</p>
+    </div>
+  </footer>
+</div>
+
+<!-- ═══════════════ PAGE: COMPANY ═══════════════ -->
+<div class="page" id="page-company">
+  <div class="company-hero reveal">
+    <h1 contenteditable="false">About Ecojib</h1>
+    <p contenteditable="false">We are a purpose-driven company from Bangladesh committed to replacing conventional plastics with earth-friendly biodegradable alternatives and premium natural agro products.</p>
+  </div>
+
+  <section class="company-story">
+    <div class="story-grid">
+      <div class="story-text reveal">
+        <div class="section-tag">Our Story</div>
+        <h2 contenteditable="false">From a Simple Idea to a Green Mission</h2>
+        <p contenteditable="false">Ecojib was founded in 2020 with a single conviction: the plastic crisis threatening Bangladesh's rivers, farmlands, and oceans demanded an immediate, practical solution — not just awareness campaigns.</p>
+        <p contenteditable="false">Our founders — agronomists and materials scientists — combined deep knowledge of local agriculture with cutting-edge biopolymer technology to create products that work as well as conventional plastics, but leave no harmful trace behind.</p>
+        <p contenteditable="false">Today we supply biodegradable packaging to retailers, hotels, and exporters across Bangladesh, while also cultivating and processing premium organic agro products for domestic and international markets.</p>
+        <div style="margin-top:1.5rem;">
+          <a href="#" class="btn-primary" onclick="showPage('contact')">Get In Touch</a>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="values-box">
+          <h3 contenteditable="false">Our Core Values</h3>
+          <div class="value-item"><div class="v-dot"></div><p><strong contenteditable="false">Earth First:</strong> <span contenteditable="false">Every decision is filtered through its environmental impact. We do not compromise on ecological integrity.</span></p></div>
+          <div class="value-item"><div class="v-dot"></div><p><strong contenteditable="false">Local Roots:</strong> <span contenteditable="false">We source from Bangladeshi farmers and employ local communities — sustainability starts at home.</span></p></div>
+          <div class="value-item"><div class="v-dot"></div><p><strong contenteditable="false">Science-Backed:</strong> <span contenteditable="false">Our products meet international compostability and food safety standards, verified by independent labs.</span></p></div>
+          <div class="value-item"><div class="v-dot"></div><p><strong contenteditable="false">Transparency:</strong> <span contenteditable="false">From farm to shelf, we share our sourcing and production data openly with customers and partners.</span></p></div>
+          <div class="value-item"><div class="v-dot"></div><p><strong contenteditable="false">Long-Term Thinking:</strong> <span contenteditable="false">We invest in R&D, farmer education, and community resilience — not just short-term margins.</span></p></div>
+        </div>
+        <div style="margin-top:1.5rem;background:var(--soil-pale);border-radius:14px;padding:1.4rem;border-left:4px solid var(--soil-mid);">
+          <strong style="color:var(--soil-dark);font-size:0.88rem;">🌍 Our Mission</strong>
+          <p style="color:var(--soil-dark);font-size:0.88rem;line-height:1.6;margin-top:0.4rem;" contenteditable="false">To make sustainable packaging and agro products the affordable, accessible default for every business in Bangladesh and beyond.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="team-section">
+    <div class="center-head reveal">
+      <div class="section-tag soil">The People</div>
+      <h2 class="section-title" contenteditable="false">Meet Our Team</h2>
+      <p class="section-sub" contenteditable="false">Passionate experts in materials science, agriculture, and sustainable business — united by a shared purpose.</p>
+    </div>
+    <div class="team-grid reveal">
+      <div class="team-card">
+        <div class="team-avatar av1">👨‍🔬</div>
+        <h4 contenteditable="false">Dr. Rafiqul Islam</h4>
+        <div class="role" contenteditable="false">Founder & CEO</div>
+        <p contenteditable="false">Materials scientist with 15 years in biopolymer R&D. Former faculty at BUET. Leads product development and strategic vision.</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar av2">👩‍🌾</div>
+        <h4 contenteditable="false">Nasrin Akter</h4>
+        <div class="role" contenteditable="false">Head of Agro Operations</div>
+        <p contenteditable="false">Agronomist and certified organic farming specialist. Manages all farm partnerships and quality assurance for natural agro products.</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar av3">👨‍💼</div>
+        <h4 contenteditable="false">Tanvir Hossain</h4>
+        <div class="role" contenteditable="false">Business Development</div>
+        <p contenteditable="false">Export specialist with deep knowledge of sustainable trade. Builds partnerships with distributors and retailers across South Asia.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="certs-section">
+    <div class="center-head reveal">
+      <div class="section-tag">Certifications</div>
+      <h2 class="section-title" contenteditable="false">Standards We're Proud Of</h2>
+      <p class="section-sub" contenteditable="false">Our products meet the highest global compostability, food safety, and quality management standards.</p>
+    </div>
+    <div class="cert-row reveal">
+      <div class="cert-pill"><span>🌿</span><div><strong contenteditable="false">OK Compost Home</strong><small contenteditable="false">Home compostable certified</small></div></div>
+      <div class="cert-pill"><span>🌱</span><div><strong contenteditable="false">EN 13432</strong><small contenteditable="false">European compostability standard</small></div></div>
+      <div class="cert-pill"><span>♻️</span><div><strong contenteditable="false">ASTM D6400</strong><small contenteditable="false">US compostability standard</small></div></div>
+      <div class="cert-pill"><span>✅</span><div><strong contenteditable="false">Organic Certified</strong><small contenteditable="false">Chemical-free agro products</small></div></div>
+      <div class="cert-pill"><span>🔬</span><div><strong contenteditable="false">ISO 9001:2015</strong><small contenteditable="false">Quality management system</small></div></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo-wrap"><div class="logo-icon">🌿</div><span class="logo-name">Ecojib<span>.</span></span></div>
+        <p contenteditable="false">Pioneering biodegradable plastics and natural agro products from Bangladesh.</p>
+        <div class="footer-socials"><a class="fs-btn" href="#">in</a><a class="fs-btn" href="#">f</a><a class="fs-btn" href="#">tw</a></div>
+      </div>
+      <div class="footer-col"><h5>Navigate</h5><ul><li><a href="#" onclick="showPage('home')">Home</a></li><li><a href="#" onclick="showPage('products')">Products</a></li><li><a href="#" onclick="showPage('blog')">Blog</a></li><li><a href="#" onclick="showPage('contact')">Contact</a></li></ul></div>
+      <div class="footer-col"><h5>Products</h5><ul><li><a href="#" onclick="showPage('products')">Biodegradable Bags</a></li><li><a href="#" onclick="showPage('products')">Eco Tableware</a></li><li><a href="#" onclick="showPage('products')">Organic Herbs</a></li></ul></div>
+      <div class="footer-col"><h5>Contact</h5><ul><li><a href="#">Dhaka, Bangladesh</a></li><li><a href="#">info@ecojib.com</a></li><li><a href="#">+880 1XXX-XXXXXX</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p contenteditable="false">© 2026 Ecojib Limited. All rights reserved.</p></div>
+  </footer>
+</div>
+
+<!-- ═══════════════ PAGE: PRODUCTS ═══════════════ -->
+<div class="page" id="page-products">
+  <div class="products-hero reveal">
+    <h1 contenteditable="false">Our Products</h1>
+    <p contenteditable="false">Biodegradable, compostable, and natural — every product crafted for performance without planetary cost.</p>
+  </div>
+
+  <div class="prod-filter" id="filterBar">
+    <button class="filter-btn active" onclick="filterProducts('all',this)">All Products</button>
+    <button class="filter-btn" onclick="filterProducts('bio',this)">Biodegradable Plastics</button>
+    <button class="filter-btn" onclick="filterProducts('agro',this)">Agro Products</button>
+    <button class="filter-btn" onclick="filterProducts('tableware',this)">Eco Tableware</button>
+  </div>
+
+  <section class="products-full">
+    <div class="pf-grid" id="productsGrid">
+      <div class="pf-card" data-cat="bio">
+        <div class="pf-img green-bg">🛍️</div>
+        <div class="pf-body">
+          <h3 contenteditable="false">Biodegradable Carrier Bags</h3>
+          <p contenteditable="false">PLA + starch blend carrier bags in various sizes. Certified home-compostable. Ideal for retail, groceries, and takeaway.</p>
+          <div class="pf-price" contenteditable="false">৳ 1,200 <span>/ 100 pcs</span></div>
+          <button class="btn-buy" onclick="enquireProduct('Biodegradable Carrier Bags')">🛒 Order Now</button>
+          <button class="btn-enquire" onclick="enquireProduct('Biodegradable Carrier Bags')">✉ Request Quote</button>
+        </div>
+      </div>
+      <div class="pf-card" data-cat="bio">
+        <div class="pf-img green-bg">📦</div>
+        <div class="pf-body">
+          <h3 contenteditable="false">Compostable Packaging Film</h3>
+          <p contenteditable="false">Transparent compostable films for food wrapping and industrial packaging. Food-safe, EN 13432 certified.</p>
+          <div class="pf-price" contenteditable="false">৳ 3,500 <span>/ roll (500m)</span></div>
+          <button class="btn-buy" onclick="enquireProduct('Compostable Packaging Film')">🛒 Order Now</button>
+          <button class="btn-enquire" onclick="enquireProduct('Compostable Packaging Film')">✉ Request Quote</button>
+        </div>
+      </div>
+      <div class="pf-card" data-cat="tableware">
+        <div class="pf-img mixed-bg">🥣</div>
+        <div class="pf-body">
+          <h3 contenteditable="false">Bagasse Plates & Bowls</h3>
+          <p contenteditable="false">Made from sugarcane bagasse. Microwave-safe, oil-resistant, fully compostable. Available in 7", 9", and 12" sizes.</p>
+          <div class="pf-price" contenteditable="false">৳ 850 <span>/ 50 pcs</span></div>
+          <button class="btn-buy" onclick="enquireProduct('Bagasse Plates & Bowls')">🛒 Order Now</button>
+          <button class="btn-enquire" onclick="enquireProduct('Bagasse Plates & Bowls')">✉ Request Quote</button>
+        </div>
+      </div>
+      <div class="pf-card" data-cat="tableware">
+        <div class="pf-img soil-bg">🥄</div>
+        <div class="pf-body">
+          <h3 contenteditable="false">Bamboo Cutlery Sets</h3>
+          <p contenteditable="false">Knife, fork, and spoon sets made from FSC-certified bamboo. Individually wrapped, compostable in home conditions.</p>
+          <div class="pf-price" contenteditable="false">৳ 600 <span>/ 50 sets</span></div>
+          <button class="btn-buy" onclick="enquireProduct('Bamboo Cutlery Sets')">🛒 Order Now</button>
+          <button class="btn-enquire" onclick="enquireProduct('Bamboo Cutlery Sets')">✉ Request Quote</button>
+        </div>
+      </div>
+      <div class="pf-card" data-cat="agro">
+        <div class="pf-img soil-bg">🌿</div>
+        <div class="pf-body">
+          <h3 contenteditable="false">Organic Turmeric Powder</h3>
+          <p contenteditable="false">Sun-dried and cold-milled organic turmeric. >3.5% curcumin content. Packaged in compostable kraft bags.</p>
+          <div class="pf-price" contenteditable="false">৳ 280 <span>/ 500g</span></div>
+          <button class="btn-buy" onclick="enquireProduct('Organic Turmeric Powder')">🛒 Order Now</button>
+          <button class="btn-enquire" onclick="enquireProduct('Organic Turmeric Powder')">✉ Request Quote</button>
+        </div>
+      </div>
+      <div class="pf-card" data-cat="agro">
+        <div class="pf-img mixed-bg">🌾</div>
+        <div class="pf-body">
+          <h3 contenteditable="false">Natural Jute Fiber</h3>
+          <p contenteditable="false">Export-grade raw and processed jute fiber. Used in textiles, geotextiles, crafts, and biocomposite materials.</p>
+          <div class="pf-price" contenteditable="false">৳ 4,800 <span>/ 100kg bale</span></div>
+          <button class="btn-buy" onclick="enquireProduct('Natural Jute Fiber')">🛒 Order Now</button>
+          <button class="btn-enquire" onclick="enquireProduct('Natural Jute Fiber')">✉ Request Quote</button>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:3rem;">
+      <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:1rem;" contenteditable="false">Need a custom order or bulk pricing? We work with all order sizes.</p>
+      <a href="#" class="btn-primary" onclick="showPage('contact')">Request Custom Quote</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand"><div class="logo-wrap"><div class="logo-icon">🌿</div><span class="logo-name">Ecojib<span>.</span></span></div><p contenteditable="false">Biodegradable products & natural agro goods from Bangladesh.</p><div class="footer-socials"><a class="fs-btn" href="#">in</a><a class="fs-btn" href="#">f</a></div></div>
+      <div class="footer-col"><h5>Navigate</h5><ul><li><a href="#" onclick="showPage('home')">Home</a></li><li><a href="#" onclick="showPage('company')">Company</a></li><li><a href="#" onclick="showPage('blog')">Blog</a></li><li><a href="#" onclick="showPage('contact')">Contact</a></li></ul></div>
+      <div class="footer-col"><h5>Categories</h5><ul><li><a href="#">Biodegradable Bags</a></li><li><a href="#">Eco Tableware</a></li><li><a href="#">Organic Herbs</a></li><li><a href="#">Natural Fibers</a></li></ul></div>
+      <div class="footer-col"><h5>Contact</h5><ul><li><a href="#">Dhaka, Bangladesh</a></li><li><a href="#">info@ecojib.com</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p contenteditable="false">© 2026 Ecojib Limited. All rights reserved.</p></div>
+  </footer>
+</div>
+
+<!-- ═══════════════ PAGE: BLOG/NEWS ═══════════════ -->
+<div class="page" id="page-blog">
+  <div class="blog-hero reveal">
+    <h1 contenteditable="false">Blog & News</h1>
+    <p contenteditable="false">Research updates, industry news, and insights from the world of biodegradable materials and sustainable agro products.</p>
+  </div>
+
+  <section class="blog-section">
+    <div class="blog-grid">
+      <div class="blog-main">
+
+        <!-- Article 1 -->
+        <div class="blog-card reveal">
+          <div class="blog-banner green-banner">🔬</div>
+          <div class="blog-content">
+            <span class="news-cat">Latest Research</span>
+            <h2 contenteditable="false">New PHA Bioplastics Break Down in Open Ocean in Under 30 Days</h2>
+            <p class="lead" contenteditable="false">Scientists at Woods Hole Oceanographic Institution have developed a new class of polyhydroxyalkanoate (PHA) bioplastic that fully biodegrades in open ocean conditions within 30 days — a breakthrough in tackling marine plastic pollution.</p>
+            <p class="body-text" contenteditable="false">Unlike conventional plastics that persist for centuries, PHA bioplastics are produced by bacteria using natural plant sugars. The new formulation, published in the journal <em>Nature Sustainability</em> (2025), achieved complete mineralisation in both warm tropical and cold Arctic ocean waters. The researchers found that microbial communities in ocean sediment were the primary degradation agents, breaking the polymer chains into harmless CO₂, water, and biomass within three to four weeks.</p>
+            <p class="body-text" contenteditable="false">For companies like Ecojib, this research validates the direction we have taken with our PHA-based product line. We are already in the process of scaling up our PHA formulation to replace conventional PE films in our packaging range, targeting full commercial availability by late 2025.</p>
+            <p class="source-note" contenteditable="false">Source: Woods Hole Oceanographic Institution / Nature Sustainability, March 2025</p>
+          </div>
+          <div class="blog-meta"><span>📅 April 10, 2025</span><span>🔬 Research</span><span>⏱ 4 min read</span></div>
+        </div>
+
+        <!-- Article 2 -->
+        <div class="blog-card reveal">
+          <div class="blog-banner soil-banner">🌏</div>
+          <div class="blog-content">
+            <span class="news-cat soil-cat">Policy & Industry</span>
+            <h2 contenteditable="false">Bangladesh Extends Single-Use Plastic Ban — Big Opportunity for Local Manufacturers</h2>
+            <p class="lead" contenteditable="false">The Bangladesh government announced in March 2025 the extension of its single-use plastic ban to all eight divisional cities, covering an estimated 40 million urban consumers. The move creates an immediate and large-scale demand for affordable biodegradable alternatives.</p>
+            <p class="body-text" contenteditable="false">The policy mandates that retail outlets, food stalls, and hotels switch to approved alternative materials — which include certified compostable bags, bagasse tableware, and paper-based packaging — by January 2026. Violations carry fines of up to ৳50,000 per incident. The Department of Environment (DoE) has published a list of approved manufacturers, and Ecojib is proud to be among the first companies to receive provisional approval.</p>
+            <p class="body-text" contenteditable="false">Market analysts at the Bangladesh Trade & Tariff Commission project that the domestic market for compostable packaging could reach ৳12 billion by 2027, growing at an annual rate of 35%. This represents a once-in-a-generation opportunity for Bangladeshi manufacturers to build world-class sustainable supply chains at home.</p>
+            <p class="source-note" contenteditable="false">Source: Bangladesh Department of Environment / Daily Star Business, March 2025</p>
+          </div>
+          <div class="blog-meta"><span>📅 March 28, 2025</span><span>🌏 Policy</span><span>⏱ 5 min read</span></div>
+        </div>
+
+        <!-- Article 3 -->
+        <div class="blog-card reveal">
+          <div class="blog-banner green-banner">🌾</div>
+          <div class="blog-content">
+            <span class="news-cat">Agro Innovation</span>
+            <h2 contenteditable="false">Cassava-Based Bioplastics: Bangladesh's Agricultural Surplus Gets a New Purpose</h2>
+            <p class="lead" contenteditable="false">Bangladesh produces over 4 million tonnes of cassava annually — most of it going to animal feed or left as agricultural waste. New research from BRAC University's materials lab shows this starchy crop can produce bioplastic films rivalling commercial PLA in tensile strength.</p>
+            <p class="body-text" contenteditable="false">The cassava starch bioplastic process is relatively simple: starch is extracted, mixed with plasticisers derived from glycerol (a biodiesel by-product), and processed into films or moulded shapes under heat and pressure. The resulting material is transparent, flexible, and fully compostable in soil within 90 days. At scale, the raw material cost is estimated to be 40–60% lower than imported PLA granules.</p>
+            <p class="body-text" contenteditable="false">At Ecojib, we have been piloting cassava starch bags since Q3 2024 in partnership with farmers in Bogura district. Early results are promising: our cassava-blend bags pass the EN 13432 certification standard and have been well received by retail partners who appreciate both the price point and the domestic sourcing story.</p>
+            <p class="source-note" contenteditable="false">Source: BRAC University Materials Lab / Ecojib Internal Pilot Report, 2024</p>
+          </div>
+          <div class="blog-meta"><span>📅 February 15, 2025</span><span>🌾 Innovation</span><span>⏱ 6 min read</span></div>
+        </div>
+
+      </div>
+
+      <!-- SIDEBAR -->
+      <div class="sidebar">
+        <div class="sidebar-card">
+          <h4>Recent Posts</h4>
+          <div class="sb-item"><div class="sb-item-dot"></div><p contenteditable="false">PHA Bioplastics Break Down in Ocean in 30 Days — April 2025</p></div>
+          <div class="sb-item"><div class="sb-item-dot"></div><p contenteditable="false">Bangladesh Extends Single-Use Plastic Ban — March 2025</p></div>
+          <div class="sb-item"><div class="sb-item-dot"></div><p contenteditable="false">Cassava Bioplastics: A Local Solution — February 2025</p></div>
+          <div class="sb-item"><div class="sb-item-dot"></div><p contenteditable="false">Global Bioplastics Market to Reach $29B by 2028 — January 2025</p></div>
+        </div>
+        <div class="sidebar-card">
+          <h4>Topics</h4>
+          <span class="sb-tag">Research</span>
+          <span class="sb-tag soil-tag">Policy</span>
+          <span class="sb-tag">PHA Bioplastics</span>
+          <span class="sb-tag soil-tag">Bangladesh</span>
+          <span class="sb-tag">Organic Farming</span>
+          <span class="sb-tag soil-tag">Packaging</span>
+          <span class="sb-tag">Compostable</span>
+          <span class="sb-tag soil-tag">Agro Products</span>
+        </div>
+        <div class="sidebar-card" style="background:var(--green-deep);border-color:var(--green-deep);">
+          <h4 style="color:white;">Get Our Newsletter</h4>
+          <p style="color:rgba(255,255,255,0.65);font-size:0.83rem;line-height:1.6;margin-bottom:1rem;" contenteditable="false">Monthly updates on biodegradable materials research and Ecojib news.</p>
+          <input type="email" placeholder="your@email.com" style="width:100%;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:8px;padding:0.65rem 0.9rem;color:white;font-family:'Lato',sans-serif;font-size:0.85rem;outline:none;margin-bottom:0.7rem;">
+          <button onclick="showNotif('✅ Subscribed! Welcome to Ecojib updates.')" style="width:100%;background:var(--green-fresh);color:white;border:none;padding:0.7rem;border-radius:8px;font-weight:700;cursor:pointer;font-family:'Lato',sans-serif;">Subscribe</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand"><div class="logo-wrap"><div class="logo-icon">🌿</div><span class="logo-name">Ecojib<span>.</span></span></div><p contenteditable="false">Biodegradable products & natural agro goods from Bangladesh.</p><div class="footer-socials"><a class="fs-btn" href="#">in</a><a class="fs-btn" href="#">f</a></div></div>
+      <div class="footer-col"><h5>Navigate</h5><ul><li><a href="#" onclick="showPage('home')">Home</a></li><li><a href="#" onclick="showPage('company')">Company</a></li><li><a href="#" onclick="showPage('products')">Products</a></li><li><a href="#" onclick="showPage('contact')">Contact</a></li></ul></div>
+      <div class="footer-col"><h5>Blog Topics</h5><ul><li><a href="#">Research</a></li><li><a href="#">Policy News</a></li><li><a href="#">Innovation</a></li><li><a href="#">Agro Products</a></li></ul></div>
+      <div class="footer-col"><h5>Contact</h5><ul><li><a href="#">Dhaka, Bangladesh</a></li><li><a href="#">info@ecojib.com</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p contenteditable="false">© 2026 Ecojib Limited. All rights reserved.</p></div>
+  </footer>
+</div>
+
+<!-- ═══════════════ PAGE: CONTACT ═══════════════ -->
+<div class="page" id="page-contact">
+  <div class="contact-hero reveal">
+    <h1 contenteditable="false">Contact Ecojib</h1>
+    <p contenteditable="false">Get in touch for product enquiries, partnerships, bulk orders, or any questions about our biodegradable and agro product range.</p>
+  </div>
+
+  <section class="contact-section">
+    <div class="contact-grid">
+      <div class="reveal">
+        <h3 contenteditable="false">Let's Build a Greener Future Together</h3>
+        <p contenteditable="false">Whether you need sustainable packaging for your business, bulk agro products for export, or want to explore a distribution partnership — we are here to help.</p>
+        <div class="c-items">
+          <div class="c-item"><div class="c-icon green">📍</div><div><strong contenteditable="false">Head Office</strong><span contenteditable="false">Dhaka, Bangladesh</span></div></div>
+          <div class="c-item"><div class="c-icon green">📧</div><div><strong contenteditable="false">Email</strong><span contenteditable="false">info@ecojib.com</span></div></div>
+          <div class="c-item"><div class="c-icon soil">📞</div><div><strong contenteditable="false">Phone</strong><span contenteditable="false">+880 1XXX-XXXXXX</span></div></div>
+          <div class="c-item"><div class="c-icon soil">📦</div><div><strong contenteditable="false">Factory / Warehouse</strong><span contenteditable="false">Gazipur Industrial Area, Dhaka</span></div></div>
+          <div class="c-item"><div class="c-icon green">🕐</div><div><strong contenteditable="false">Business Hours</strong><span contenteditable="false">Sunday – Thursday, 9am – 6pm (BST)</span></div></div>
+        </div>
+      </div>
+      <div class="contact-form-box reveal">
+        <h3 contenteditable="false">Send Us a Message</h3>
+        <div class="form-row">
+          <div class="form-grp"><label>First Name</label><input type="text" placeholder="Your first name"></div>
+          <div class="form-grp"><label>Last Name</label><input type="text" placeholder="Your last name"></div>
+        </div>
+        <div class="form-grp"><label>Email</label><input type="email" placeholder="your@company.com"></div>
+        <div class="form-grp"><label>Company</label><input type="text" placeholder="Your company name"></div>
+        <div class="form-grp"><label>I'm Interested In</label>
+          <select>
+            <option>Biodegradable Packaging Products</option>
+            <option>Natural Agro Products</option>
+            <option>Bulk / OEM Manufacturing</option>
+            <option>Distribution Partnership</option>
+            <option>General Enquiry</option>
+          </select>
+        </div>
+        <div class="form-grp"><label>Message</label><textarea placeholder="Tell us about your requirements, quantities, or questions..."></textarea></div>
+        <button class="btn-send" onclick="showNotif('✅ Message sent! We will reply within 1 business day.')">Send Message 🌿</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="map-section">
+    <div class="map-placeholder">
+      <span>🗺️</span>
+      <p contenteditable="false">Ecojib Limited — Dhaka, Bangladesh</p>
+      <p style="font-size:0.82rem;color:var(--text-muted);" contenteditable="false">Embed Google Maps here for your actual location</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand"><div class="logo-wrap"><div class="logo-icon">🌿</div><span class="logo-name">Ecojib<span>.</span></span></div><p>Biodegradable products & natural agro goods from Bangladesh.</p><div class="footer-socials"><a class="fs-btn" href="#">in</a><a class="fs-btn" href="#">f</a></div></div>
+      <div class="footer-col"><h5>Navigate</h5><ul><li><a href="#" onclick="showPage('home')">Home</a></li><li><a href="#" onclick="showPage('company')">Company</a></li><li><a href="#" onclick="showPage('products')">Products</a></li><li><a href="#" onclick="showPage('blog')">Blog</a></li></ul></div>
+      <div class="footer-col"><h5>Products</h5><ul><li><a href="#">Biodegradable Bags</a></li><li><a href="#">Eco Tableware</a></li><li><a href="#">Organic Herbs</a></li></ul></div>
+      <div class="footer-col"><h5>Legal</h5><ul><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Service</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p>© 2026 Ecojib Limited. All rights reserved.</p></div>
+  </footer>
+</div>
+
+<!-- NOTIFICATION -->
+<div class="notif" id="notif"></div>
+
+<script>
+// ─── PAGE NAVIGATION ───
+function showPage(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  document.querySelectorAll('.nav-links a[data-page]').forEach(a=>{
+    a.classList.toggle('active',a.dataset.page===name);
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+  document.getElementById('navLinks').classList.remove('open');
+  setTimeout(initReveal,100);
+}
+
+// ─── SCROLL REVEAL ───
+function initReveal(){
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('shown');});
+  },{threshold:0.1});
+  document.querySelectorAll('#page-'+getCurrentPage()+' .reveal').forEach(el=>{
+    if(!el.classList.contains('shown'))obs.observe(el);
+  });
+}
+function getCurrentPage(){
+  const p=document.querySelector('.page.active');
+  return p?p.id.replace('page-',''):'home';
+}
+initReveal();
+
+// ─── STICKY NAV ───
+window.addEventListener('scroll',()=>{
+  document.getElementById('mainNav').classList.toggle('scrolled',window.scrollY>50);
+});
+
+// ─── EDIT MODE ───
+let editMode=false;
+function toggleEdit(){
+  editMode=!editMode;
+  document.body.classList.toggle('edit-mode',editMode);
+  const bar=document.getElementById('editBar');
+  bar.classList.toggle('visible',editMode);
+  document.getElementById('mainNav').style.top=editMode?'40px':'0';
+  document.querySelectorAll('[contenteditable]').forEach(el=>{
+    el.contentEditable=editMode?'true':'false';
+  });
+  document.getElementById('editToggleBtn').textContent=editMode?'🔒 Exit Edit':'✏️ Edit Site';
+  if(editMode)showNotif('✏️ Edit mode on — click any text to edit it!');
+}
+function saveEdits(){
+  showNotif('💾 Changes saved to this session!');
+}
+
+// ─── PRODUCT FILTER ───
+function filterProducts(cat,btn){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.pf-card').forEach(c=>{
+    c.style.display=(cat==='all'||c.dataset.cat===cat)?'':'none';
+  });
+}
+
+// ─── PRODUCT ENQUIRY ───
+function enquireProduct(name){
+  showPage('contact');
+  showNotif('📦 Enquiring about: '+name);
+}
+
+// ─── NOTIFICATION ───
+function showNotif(msg){
+  const n=document.getElementById('notif');
+  n.textContent=msg;
+  n.classList.add('show');
+  clearTimeout(n._t);
+  n._t=setTimeout(()=>n.classList.remove('show'),3500);
+}
+</script>
+</body>
+</html>
